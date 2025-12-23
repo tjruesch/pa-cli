@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Box, Text, useInput, useApp } from 'ink';
 import { Markdown } from './Markdown.tsx';
+import { NoteEditor } from './NoteEditor.tsx';
+import { noteStore } from '../backend/store.ts';
 import type { Note } from '../types/index.ts';
 
 interface InteractiveNoteListProps {
@@ -12,19 +14,36 @@ function formatDate(date: Date): string {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-type View = 'list' | 'detail';
+type View = 'list' | 'detail' | 'edit';
 
 export function InteractiveNoteList({ initialNotes, title = 'Notes' }: InteractiveNoteListProps) {
-  const [notes] = useState<Note[]>(initialNotes);
+  const [notes, setNotes] = useState<Note[]>(initialNotes);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [view, setView] = useState<View>('list');
   const { exit } = useApp();
 
   const selectedNote = notes[selectedIndex];
 
+  const handleContentChange = useCallback((newContent: string) => {
+    if (!selectedNote) return;
+    const updated = noteStore.update(selectedNote.id, { content: newContent });
+    if (updated) {
+      setNotes(noteStore.getAll());
+    }
+  }, [selectedNote]);
+
+  const handleEditorExit = useCallback(() => {
+    setView('detail');
+  }, []);
+
   useInput((input, key) => {
+    // Don't handle input when in edit mode - NoteEditor handles it
+    if (view === 'edit') return;
+
     if (view === 'detail') {
-      if (key.escape || input === 'q' || key.backspace) {
+      if (input === 'e') {
+        setView('edit');
+      } else if (key.escape || input === 'q' || key.backspace) {
         setView('list');
       }
       return;
@@ -49,6 +68,24 @@ export function InteractiveNoteList({ initialNotes, title = 'Notes' }: Interacti
     }
   });
 
+  if (view === 'edit' && selectedNote) {
+    return (
+      <Box flexDirection="column" paddingY={1}>
+        <Box marginBottom={1}>
+          <Text bold color="cyan">{selectedNote.title}</Text>
+          {selectedNote.tags.length > 0 && (
+            <Text color="magenta"> [{selectedNote.tags.join(', ')}]</Text>
+          )}
+        </Box>
+        <NoteEditor
+          initialContent={selectedNote.content}
+          onChange={handleContentChange}
+          onExit={handleEditorExit}
+        />
+      </Box>
+    );
+  }
+
   if (view === 'detail' && selectedNote) {
     return (
       <Box flexDirection="column" paddingY={1}>
@@ -67,6 +104,7 @@ export function InteractiveNoteList({ initialNotes, title = 'Notes' }: Interacti
           </Box>
         </Box>
         <Box marginTop={1} gap={2}>
+          <Text dimColor>e to edit</Text>
           <Text dimColor>backspace/q to go back</Text>
         </Box>
       </Box>
