@@ -21,7 +21,14 @@ const tasks: Task[] = [
   {
     id: generateId(),
     title: 'Review quarterly report',
-    description: 'Go through the Q4 financial reports',
+    description: `Go through the **Q4 financial reports** and prepare summary.
+
+Key areas to review:
+- Revenue vs projections
+- Cost analysis
+- \`EBITDA\` margins
+
+> Deadline: EOD Friday`,
     completed: false,
     dueDate: daysFromNow(5),
     priority: 'high',
@@ -30,7 +37,15 @@ const tasks: Task[] = [
   {
     id: generateId(),
     title: 'Buy groceries',
-    description: 'Milk, eggs, bread, vegetables',
+    description: `## Shopping List
+
+- [ ] Milk
+- [ ] Eggs (dozen)
+- [ ] Bread (*whole wheat*)
+- [ ] Vegetables
+  - Spinach
+  - Tomatoes
+  - Onions`,
     completed: false,
     priority: 'medium',
     createdAt: hoursAgo(24),
@@ -45,7 +60,15 @@ const tasks: Task[] = [
   {
     id: generateId(),
     title: 'Prepare presentation slides',
-    description: 'For the team meeting on Monday',
+    description: `For the **team meeting** on Monday.
+
+## Topics to Cover
+
+1. Project status update
+2. Q1 goals and *milestones*
+3. Team assignments
+
+Use the template from \`/shared/templates/presentation.pptx\``,
     completed: false,
     dueDate: daysFromNow(7),
     priority: 'high',
@@ -59,7 +82,18 @@ const emails: Email[] = [
     from: 'boss@company.com',
     to: 'me@company.com',
     subject: 'Project Update Required',
-    body: 'Please provide an update on the current project status by EOD.',
+    body: `Hi,
+
+Please provide an update on the current project status by **EOD**. I need the following:
+
+1. Current sprint progress
+2. Any blockers or risks
+3. Timeline for next milestone
+
+> Remember: The stakeholder meeting is on Friday!
+
+Thanks,
+*Management*`,
     read: false,
     starred: true,
     createdAt: hoursAgo(2),
@@ -69,7 +103,24 @@ const emails: Email[] = [
     from: 'newsletter@tech.io',
     to: 'me@company.com',
     subject: 'Weekly Tech Digest',
-    body: 'This week in tech: AI breakthroughs, new frameworks, and more...',
+    body: `# This Week in Tech
+
+## Highlights
+
+- **AI Breakthroughs**: New language models achieve unprecedented performance
+- **Framework Updates**: React 19 and Vue 4 announced
+- **Security Alert**: Critical vulnerability in \`openssl\` - update immediately
+
+## Upcoming Events
+
+| Event | Date | Location |
+|-------|------|----------|
+| TechConf 2024 | Jan 15 | SF |
+| DevSummit | Jan 22 | NYC |
+
+---
+
+*Stay curious, keep coding!*`,
     read: true,
     starred: false,
     createdAt: hoursAgo(24),
@@ -79,7 +130,14 @@ const emails: Email[] = [
     from: 'friend@email.com',
     to: 'me@company.com',
     subject: 'Lunch tomorrow?',
-    body: 'Hey! Want to grab lunch tomorrow at the usual place?',
+    body: `Hey!
+
+Want to grab lunch tomorrow at the usual place? I was thinking:
+
+- **Option 1**: Thai place on 5th street
+- **Option 2**: New ramen spot everyone's talking about
+
+Let me know what works for you! :ramen:`,
     read: false,
     starred: false,
     createdAt: hoursAgo(1),
@@ -126,7 +184,24 @@ const notes: Note[] = [
   {
     id: generateId(),
     title: 'Meeting Notes',
-    content: '- Discussed Q1 roadmap\n- Budget approved for new hire\n- Next steps: Create job posting',
+    content: `# Q1 Planning Meeting
+
+## Attendees
+Sarah, Mike, *and* the whole product team
+
+## Key Decisions
+
+1. **Roadmap approved** for Q1
+2. Budget approved for new hire
+3. Timeline: Launch by *March 15th*
+
+## Action Items
+
+- [ ] Create job posting - @Sarah
+- [ ] Update project timeline - @Mike
+- [ ] Schedule follow-up meeting
+
+> Note: CEO wants weekly updates starting next Monday`,
     tags: ['work', 'meetings'],
     createdAt: hoursAgo(48),
     updatedAt: hoursAgo(48),
@@ -134,7 +209,24 @@ const notes: Note[] = [
   {
     id: generateId(),
     title: 'Book Recommendations',
-    content: '- "Atomic Habits" by James Clear\n- "Deep Work" by Cal Newport\n- "The Pragmatic Programmer"',
+    content: `# Reading List 2024
+
+## Productivity
+- **Atomic Habits** by James Clear - *Currently reading*
+- **Deep Work** by Cal Newport
+
+## Programming
+- **The Pragmatic Programmer** - A must-read classic
+- **Clean Code** by Robert C. Martin
+
+## Quotes I Liked
+
+> "You do not rise to the level of your goals. You fall to the level of your systems."
+> — James Clear
+
+---
+
+*Goal: Read 2 books per month*`,
     tags: ['personal', 'reading'],
     createdAt: hoursAgo(96),
     updatedAt: hoursAgo(24),
@@ -142,7 +234,26 @@ const notes: Note[] = [
   {
     id: generateId(),
     title: 'Recipe: Pasta Carbonara',
-    content: 'Ingredients:\n- 400g spaghetti\n- 200g guanciale\n- 4 egg yolks\n- 100g pecorino romano\n- Black pepper',
+    content: `# Pasta Carbonara :spaghetti:
+
+## Ingredients
+
+| Item | Amount |
+|------|--------|
+| Spaghetti | 400g |
+| Guanciale | 200g |
+| Egg yolks | 4 |
+| Pecorino Romano | 100g |
+| Black pepper | to taste |
+
+## Instructions
+
+1. Cook pasta in **salted** water until *al dente*
+2. Crisp the guanciale in a pan
+3. Mix egg yolks with grated pecorino
+4. Combine everything \`off the heat\`
+
+> **Pro tip**: Never add cream - that's not authentic!`,
     tags: ['recipes', 'cooking'],
     createdAt: hoursAgo(240),
     updatedAt: hoursAgo(240),

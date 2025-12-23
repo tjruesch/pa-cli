@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, Box, Text } from 'ink';
+import { Markdown } from '../components/Markdown.tsx';
 import { InteractiveEmailList } from '../components/InteractiveEmailList.tsx';
 import { emailStore } from '../backend/store.ts';
 
@@ -57,7 +58,7 @@ export function runEmailsCommand(args: string[]) {
               <Text>{email.createdAt.toLocaleString()}</Text>
             </Box>
             <Box marginTop={1}>
-              <Text>{email.body}</Text>
+              <Markdown>{email.body}</Markdown>
             </Box>
           </Box>
         </Box>

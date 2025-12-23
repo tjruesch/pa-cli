@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Text, useInput, useApp } from 'ink';
+import { Markdown } from './Markdown.tsx';
 import type { Task } from '../types/index.ts';
 import { taskStore } from '../backend/store.ts';
 
@@ -94,7 +95,7 @@ export function InteractiveTaskList({ initialTasks }: InteractiveTaskListProps) 
           {selectedTask.description && (
             <Box marginTop={1} flexDirection="column">
               <Text bold>Description:</Text>
-              <Text>{selectedTask.description}</Text>
+              <Markdown>{selectedTask.description}</Markdown>
             </Box>
           )}
           <Box marginTop={1}>

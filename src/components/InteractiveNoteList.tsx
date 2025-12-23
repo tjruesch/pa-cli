@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Text, useInput, useApp } from 'ink';
+import { Markdown } from './Markdown.tsx';
 import type { Note } from '../types/index.ts';
 
 interface InteractiveNoteListProps {
@@ -59,7 +60,7 @@ export function InteractiveNoteList({ initialNotes, title = 'Notes' }: Interacti
             </Box>
           )}
           <Box marginTop={1}>
-            <Text>{selectedNote.content}</Text>
+            <Markdown>{selectedNote.content}</Markdown>
           </Box>
           <Box marginTop={1}>
             <Text dimColor>Updated: {selectedNote.updatedAt.toLocaleString()}</Text>

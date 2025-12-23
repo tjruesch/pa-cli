@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Text, useInput, useApp } from 'ink';
+import { Markdown } from './Markdown.tsx';
 import type { Email } from '../types/index.ts';
 import { emailStore } from '../backend/store.ts';
 
@@ -101,7 +102,7 @@ export function InteractiveEmailList({ initialEmails }: InteractiveEmailListProp
             <Text>{selectedEmail.createdAt.toLocaleString()}</Text>
           </Box>
           <Box marginTop={1}>
-            <Text>{selectedEmail.body}</Text>
+            <Markdown>{selectedEmail.body}</Markdown>
           </Box>
         </Box>
         <Box marginTop={1} gap={2}>

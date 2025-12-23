@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, Box, Text } from 'ink';
+import { Markdown } from '../components/Markdown.tsx';
 import { InteractiveNoteList } from '../components/InteractiveNoteList.tsx';
 import { noteStore } from '../backend/store.ts';
 
@@ -40,7 +41,7 @@ export function runNotesCommand(args: string[]) {
               </Box>
             )}
             <Box marginTop={1}>
-              <Text>{note.content}</Text>
+              <Markdown>{note.content}</Markdown>
             </Box>
             <Box marginTop={1}>
               <Text dimColor>Updated: {note.updatedAt.toLocaleString()}</Text>
