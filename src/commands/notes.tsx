@@ -1,15 +1,15 @@
 import React from 'react';
 import { render, Box, Text } from 'ink';
-import { NoteList } from '../components/NoteList.tsx';
+import { InteractiveNoteList } from '../components/InteractiveNoteList.tsx';
 import { noteStore } from '../backend/store.ts';
 
 export function runNotesCommand(args: string[]) {
   const subcommand = args[0];
 
   if (!subcommand) {
-    // List all notes
+    // Interactive notes list
     const notes = noteStore.getAll();
-    render(<NoteList notes={notes} />);
+    render(<InteractiveNoteList initialNotes={notes} />);
     return;
   }
 
@@ -105,12 +105,7 @@ export function runNotesCommand(args: string[]) {
     }
 
     const notes = noteStore.getByTag(tag);
-    render(
-      <Box flexDirection="column" paddingY={1}>
-        <Text bold color="cyan">Notes tagged "{tag}"</Text>
-        <NoteList notes={notes} />
-      </Box>
-    );
+    render(<InteractiveNoteList initialNotes={notes} title={`Notes tagged "${tag}"`} />);
     return;
   }
 

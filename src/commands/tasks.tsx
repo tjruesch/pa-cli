@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, Box, Text } from 'ink';
-import { TaskList } from '../components/TaskList.tsx';
+import { InteractiveTaskList } from '../components/InteractiveTaskList.tsx';
 import { TaskCreate } from '../components/TaskCreate.tsx';
 import { taskStore } from '../backend/store.ts';
 
@@ -8,9 +8,9 @@ export function runTasksCommand(args: string[]) {
   const subcommand = args[0];
 
   if (!subcommand) {
-    // List all tasks
+    // Interactive task list
     const tasks = taskStore.getAll();
-    render(<TaskList tasks={tasks} />);
+    render(<InteractiveTaskList initialTasks={tasks} />);
     return;
   }
 

@@ -1,32 +1,27 @@
 import React from 'react';
 import { render, Box, Text } from 'ink';
-import { CalendarList } from '../components/CalendarList.tsx';
+import { InteractiveCalendarList } from '../components/InteractiveCalendarList.tsx';
 import { calendarStore } from '../backend/store.ts';
 
 export function runCalendarCommand(args: string[]) {
   const subcommand = args[0];
 
   if (!subcommand) {
-    // List upcoming events
+    // Interactive calendar list
     const events = calendarStore.getUpcoming(7);
-    render(<CalendarList events={events} />);
+    render(<InteractiveCalendarList initialEvents={events} />);
     return;
   }
 
   if (subcommand === 'all') {
     const events = calendarStore.getAll();
-    render(<CalendarList events={events} />);
+    render(<InteractiveCalendarList initialEvents={events} title="All Events" />);
     return;
   }
 
   if (subcommand === 'today') {
     const events = calendarStore.getUpcoming(1);
-    render(
-      <Box flexDirection="column" paddingY={1}>
-        <Text bold color="cyan">Today's Events</Text>
-        <CalendarList events={events} />
-      </Box>
-    );
+    render(<InteractiveCalendarList initialEvents={events} title="Today's Events" />);
     return;
   }
 

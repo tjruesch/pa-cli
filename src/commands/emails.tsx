@@ -1,26 +1,21 @@
 import React from 'react';
 import { render, Box, Text } from 'ink';
-import { EmailList } from '../components/EmailList.tsx';
+import { InteractiveEmailList } from '../components/InteractiveEmailList.tsx';
 import { emailStore } from '../backend/store.ts';
 
 export function runEmailsCommand(args: string[]) {
   const subcommand = args[0];
 
   if (!subcommand) {
-    // List all emails
+    // Interactive email list
     const emails = emailStore.getAll();
-    render(<EmailList emails={emails} />);
+    render(<InteractiveEmailList initialEmails={emails} />);
     return;
   }
 
   if (subcommand === 'unread') {
     const emails = emailStore.getUnread();
-    render(
-      <Box flexDirection="column" paddingY={1}>
-        <Text bold color="cyan">Unread Emails ({emails.length})</Text>
-        <EmailList emails={emails} />
-      </Box>
-    );
+    render(<InteractiveEmailList initialEmails={emails} />);
     return;
   }
 
