@@ -1,0 +1,25 @@
+{
+  "name": "pa-cli",
+  "version": "1.0.0",
+  "description": "Personal Assistant CLI - Manage tasks, emails, calendar, and notes",
+  "module": "src/cli.tsx",
+  "type": "module",
+  "bin": {
+    "pa": "./src/cli.tsx"
+  },
+  "scripts": {
+    "start": "bun run src/cli.tsx",
+    "dev": "bun --watch run src/cli.tsx"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.2.7"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "ink": "^6.6.0",
+    "react": "^19.2.3"
+  }
+}
